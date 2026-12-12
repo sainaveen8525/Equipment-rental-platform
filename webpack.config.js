@@ -21,7 +21,7 @@ export default {
           options: {
             presets: [
               ["@babel/preset-env", { targets: "> 0.25%, not dead" }],
-              ["@babel/preset-react", { runtime: "automatic" }],
+              ["@babel/preset-react", { runtime: "automatic",development: false }],
             ],
           },
         },
