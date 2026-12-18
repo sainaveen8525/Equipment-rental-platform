@@ -1,5 +1,5 @@
 export const BIZ = {
   name: "JNEC",
-  phone: import.meta.env.VITE_BIZ_PHONE || "+919999999999",
+  phone: import.meta.env.VITE_BIZ_PHONE || "+916374985613",
 };
 export const API_URL = import.meta.env.VITE_API_URL || "";

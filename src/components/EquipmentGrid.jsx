@@ -1,12 +1,12 @@
 import { EQUIPMENT } from "../data/equipment";
-import { BIZ } from "../config.js";
+import { BIZ } from "../config";
 import Stepper from "./Stepper.jsx";
 import helmet from "../assets/helmet.svg";
 
 const REASONS = [
   "Well-maintained equipment",
   "Trained operators on request",
-  "Delivery and pickup at your site",
+  "Equipment ready on time, every time",
   "Flexible daily, weekly and monthly rental",
 ];
 

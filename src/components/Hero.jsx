@@ -1,3 +1,5 @@
+import { BIZ } from "../config";
+
 export default function Hero() {
   return (
     <section className="hero" id="top">
@@ -11,7 +13,7 @@ export default function Hero() {
         </p>
         <div className="btns">
           <a className="btn" href="#equipment">Browse equipment</a>
-          <a className="btn btn--outline" href="#about">About us</a>
+          <a className="btn btn--outline" href={`tel:${BIZ.phone}`}>Call now</a>
         </div>
       </div>
       <div className="hero__img" role="img" aria-label="Yellow excavator on a construction site" />
