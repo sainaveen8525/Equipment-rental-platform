@@ -5,13 +5,12 @@ import { submitOrder, smsLink, orderText } from "../api";
 import Stepper from "./Stepper.jsx";
 
 const today = () => new Date().toISOString().slice(0, 10);
-const blank = () => ({ name: "", phone: "", email: "", site: "", start: today(), days: 1, notes: "" });
+const blank = () => ({ name: "", phone: "", site: "", start: today(), days: 1, notes: "" });
 
 function validate(f) {
-  if (!f.name.trim() || !f.phone.trim() || !f.email.trim() || !f.site.trim() || !f.start || !f.days)
+  if (!f.name.trim() || !f.phone.trim() || !f.site.trim() || !f.start || !f.days)
     return "Fill in all required fields.";
   if (!/^\+?[\d\s-]{8,}$/.test(f.phone.trim())) return "Enter a valid phone number.";
-  if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) return "Enter a valid email address.";
   return "";
 }
 
@@ -85,7 +84,6 @@ export default function CartDrawer({ open, onClose, cart, onAdd, onRemove, onCle
             <div className="sum">{lines.map((l) => `${l.qty} × ${l.name}`).join(", ")}</div>
             <label>Full name *<input value={form.name} onChange={set("name")} autoComplete="name" /></label>
             <label>Phone number *<input type="tel" value={form.phone} onChange={set("phone")} placeholder="+91 98765 43210" autoComplete="tel" /></label>
-            <label>Email *<input type="email" value={form.email} onChange={set("email")} autoComplete="email" /></label>
             <label>Site location *<input value={form.site} onChange={set("site")} /></label>
             <div className="row2">
               <label>Start date *<input type="date" value={form.start} onChange={set("start")} /></label>
@@ -104,7 +102,7 @@ export default function CartDrawer({ open, onClose, cart, onAdd, onRemove, onCle
               Thanks, {result.customer.name}!{" "}
               {result.mode === "sms"
                 ? `Your SMS to ${BIZ.name} should have opened. If it didn’t, or you haven’t pressed send yet, tap below.`
-                : "Your request was sent. You will get an SMS and an email confirmation shortly."}
+                : "Your request was sent. You will get an SMS confirmation shortly."}
             </p>
             {result.mode === "sms" && (
               <a className="btn btn--ok btn--full" href={smsLink(BIZ.phone, orderText(result.customer, result.items))}>
